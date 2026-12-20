@@ -528,8 +528,11 @@ body.oncase #home{display:none}body.oncase #case{display:block}
  .faces{flex-wrap:wrap}.face{width:62px}.face .c{width:62px;height:62px}
  .cols{grid-template-columns:repeat(2,1fr)}.wall{height:120vh}
  .sticker{width:70vw;left:14%}
- .road h2{top:12vh;left:6vw}.road .lbl{font-size:30px}.road svg.rd{height:52vh;width:200%;left:-50%}
- .road .note{right:6vw;top:30vh;width:200px}
+ .road{height:100vh;height:100svh}
+ .road h2{top:max(84px,10svh);left:6vw;right:6vw;max-width:none;font-size:clamp(28px,8vw,38px)}
+ .road .lbl{font-size:34px}
+ .road svg.rd{top:calc(max(84px,10svh) + 112px);bottom:auto;left:4vw;width:92vw;height:calc(100svh - max(84px,10svh) - 112px - 6svh - 78px)}
+ .road .note{left:6vw;right:6vw;top:auto;bottom:6svh;width:auto;text-align:left;font-size:14px}
  .systems{height:110vh}.fl.hm{display:none}
  .contact{grid-template-columns:1fr;text-align:left;padding-top:14vh}
  .contact .avbig{max-width:300px;justify-self:center;order:-1;margin-top:96px}
@@ -824,15 +827,30 @@ function mkOf(s){if(s.startsWith('img|')){const [,src,pos='center',bg='#eef3ff']
 let wallN=0;function buildWall(){const N=innerWidth<=860?2:4;if(N===wallN)return;wallN=N;$('#cols').innerHTML=wallCols(N).map((col,ci)=>`<div class="col${ci%2?' dn':''}" style="--d:${(N===2?70:80)+ci*12}s">${col.concat(col).map(([n,h,pos],x)=>`<button class="tile" style="aspect-ratio:1/${h}" data-lb="${n}" data-lbk="wall" data-label="Open design" aria-label="Open design: ${WALL_LAB[n-1]}"${x>=col.length?' tabindex="-1" aria-hidden="true"':''}><img src="assets/wall-${String(n).padStart(2,'0')}.webp" alt="${WALL_LAB[n-1]}" decoding="async" style="object-position:${pos||'center'}"></button>`).join('')}</div>`).join('')}buildWall();addEventListener('resize',buildWall);
 
 /* ---------- ROAD ---------- */
-(function(){const svg=$('#rd');const d='M-40 470 C80 380 150 380 220 400 C300 424 360 420 420 392 C560 320 680 236 840 230 C980 226 1030 330 1150 320 C1270 310 1330 150 1460 20';
- svg.innerHTML=`<path id="rdp" d="${d}" fill="none" stroke="#262626" stroke-width="16" stroke-linecap="round"/><g id="stops"></g>`;
- const p=$('#rdp'),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+let roadMob=null;
+function buildRoad(){const mob=innerWidth<=860;if(mob===roadMob)return false;roadMob=mob;const svg=$('#rd');
  const st=[[.2,'Who',-1],[.33,'AI',-1,'g'],[.55,'What',-1],[.78,'Why',1]];
- $('#stops').innerHTML=st.map(([f,t,dir,g])=>{const pt=p.getPointAtLength(L*f),c=g?'#86d93a':'#262626',ty=dir<0?pt.y-120:pt.y+130,ay=dir<0?pt.y-74:pt.y+40;
-  return `<g class="stop" data-f="${f}" style="opacity:0"><circle cx="${pt.x}" cy="${pt.y}" r="20" fill="#f7f6f3" stroke="${c}" stroke-width="7"/><path d="M${pt.x-12} ${pt.y+2} C${pt.x-10} ${pt.y-14} ${pt.x+12} ${pt.y-12} ${pt.x+10} ${pt.y+4} C${pt.x+8} ${pt.y+14} ${pt.x-6} ${pt.y+12} ${pt.x-4} ${pt.y}" fill="none" stroke="${c}" stroke-width="4"/>
-   <path d="M${pt.x-6} ${ay} C${pt.x+6} ${ay+14} ${pt.x-4} ${ay+24} ${pt.x} ${ay+34} M${pt.x-9} ${ay+25} L${pt.x} ${ay+36} L${pt.x+9} ${ay+26}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" ${dir>0?`transform="rotate(180 ${pt.x} ${ay+17})"`:''}/>
-   <text class="lbl ${g?'g':''}" x="${pt.x}" y="${ty}" text-anchor="middle">${t}</text></g>`}).join('');
-})();
+ if(!mob){svg.setAttribute('viewBox','0 0 1400 520');svg.setAttribute('preserveAspectRatio','none');
+  const d='M-40 470 C80 380 150 380 220 400 C300 424 360 420 420 392 C560 320 680 236 840 230 C980 226 1030 330 1150 320 C1270 310 1330 150 1460 20';
+  svg.innerHTML=`<path id="rdp" d="${d}" fill="none" stroke="#262626" stroke-width="16" stroke-linecap="round"/><g id="stops"></g>`;
+  const p=$('#rdp'),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  $('#stops').innerHTML=st.map(([f,t,dir,g])=>{const pt=p.getPointAtLength(L*f),c=g?'#86d93a':'#262626',ty=dir<0?pt.y-120:pt.y+130,ay=dir<0?pt.y-74:pt.y+40;
+   return `<g class="stop" data-f="${f}" style="opacity:0"><circle cx="${pt.x}" cy="${pt.y}" r="20" fill="#f7f6f3" stroke="${c}" stroke-width="7"/><path d="M${pt.x-12} ${pt.y+2} C${pt.x-10} ${pt.y-14} ${pt.x+12} ${pt.y-12} ${pt.x+10} ${pt.y+4} C${pt.x+8} ${pt.y+14} ${pt.x-6} ${pt.y+12} ${pt.x-4} ${pt.y}" fill="none" stroke="${c}" stroke-width="4"/>
+    <path d="M${pt.x-6} ${ay} C${pt.x+6} ${ay+14} ${pt.x-4} ${ay+24} ${pt.x} ${ay+34} M${pt.x-9} ${ay+25} L${pt.x} ${ay+36} L${pt.x+9} ${ay+26}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" ${dir>0?`transform="rotate(180 ${pt.x} ${ay+17})"`:''}/>
+    <text class="lbl ${g?'g':''}" x="${pt.x}" y="${ty}" text-anchor="middle">${t}</text></g>`}).join('');
+  return true}
+ // phone: a tall road that winds down the screen, every stop visible
+ svg.setAttribute('viewBox','0 0 400 520');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ const d='M70 -6 C70 60 330 40 330 120 C330 200 70 170 70 260 C70 350 330 320 330 410 C330 470 200 500 120 530';
+ svg.innerHTML=`<path id="rdp" d="${d}" fill="none" stroke="#262626" stroke-width="12" stroke-linecap="round"/><g id="stops"></g>`;
+ const p=$('#rdp'),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+ const mst=[[.17,'Who'],[.39,'AI','g'],[.6,'What'],[.8,'Why']];
+ $('#stops').innerHTML=mst.map(([f,t,g])=>{const pt=p.getPointAtLength(L*f),c=g?'#86d93a':'#262626',R=pt.x<200,ax=R?pt.x+26:pt.x-26,dx=R?1:-1;
+  return `<g class="stop" data-f="${f}" style="opacity:0"><circle cx="${pt.x}" cy="${pt.y}" r="15" fill="#f7f6f3" stroke="${c}" stroke-width="5.5"/><path d="M${pt.x-9} ${pt.y+2} C${pt.x-8} ${pt.y-10} ${pt.x+9} ${pt.y-9} ${pt.x+8} ${pt.y+3} C${pt.x+6} ${pt.y+10} ${pt.x-5} ${pt.y+9} ${pt.x-3} ${pt.y}" fill="none" stroke="${c}" stroke-width="3"/>
+   <path d="M${ax+dx*44} ${pt.y-6} C${ax+dx*30} ${pt.y+6} ${ax+dx*16} ${pt.y-6} ${ax} ${pt.y} M${ax+dx*9} ${pt.y-8} L${ax} ${pt.y} L${ax+dx*9} ${pt.y+8}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+   <text class="lbl ${g?'g':''}" x="${ax+dx*54}" y="${pt.y+10}" text-anchor="${R?'start':'end'}">${t}</text></g>`}).join('');
+ return true}
+buildRoad();
 
 /* ---------- SYSTEMS floating pieces ---------- */
 (function(){const s=$('#sys');const cur=c=>`<svg class="fcur" viewBox="0 0 18 18"><path d="M1 1 L16 7 L9 9 L7 16 Z" fill="${c}"/></svg>`;
@@ -1108,6 +1126,7 @@ function homeScenes(){homeST.forEach(s=>s.kill());homeST=[];
  const p=$('#rdp'),L=p.getTotalLength();
  const tl=gsap.timeline({scrollTrigger:{trigger:'.road',start:'top top',end:'+=130%',pin:true,scrub:.6}});
  tl.fromTo('.road h2',{opacity:0,y:30,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.15},0)
+   .fromTo(p,{opacity:0},{opacity:1,duration:.01},0.05)
    .to(p,{strokeDashoffset:0,ease:'none',duration:1},0.05)
    .fromTo('.road .note',{opacity:0,y:20},{opacity:1,y:0,duration:.15},.62);
  $$('.stop').forEach(s=>tl.fromTo(s,{opacity:0,scale:.6,transformOrigin:'center'},{opacity:1,scale:1,duration:.06},.05+ +s.dataset.f*.95));
@@ -1291,7 +1310,7 @@ $('#mail').addEventListener('click',e=>{e.preventDefault();history.pushState('',
 
 /* ---------- init ---------- */
 addEventListener('load',()=>{document.fonts.ready.then(()=>{ovals();homeScenes();observe();route();if(!location.hash.startsWith('#case'))typeHero();ScrollTrigger.refresh()})});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ovals();ScrollTrigger.refresh()},200)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ovals();if(buildRoad()){homeScenes();if(document.body.classList.contains('oncase'))homeST.forEach(t=>t.disable())}ScrollTrigger.refresh()},200)});
 </script>
 </body>
 </html>
