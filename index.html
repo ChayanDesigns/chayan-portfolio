@@ -877,7 +877,7 @@ const cases={
   probImg:'assets/doord-collage.webp',
   goal:'The goal was to <mark>simplify every interaction</mark>, reduce friction for first-time users and merchants, and build trust across the platform.',
   three:[['tangle','An interface packed with too many features'],['phone','A booking process that was hard to navigate'],['scared','Merchants new to digital tools struggled to set up and manage services']],
-  role:'As the product designer, I <mark>redesigned the DOORD ecosystem</mark> end to end: the user app, the merchant tools and everything between.',
+  role:'As the UI/UX designer, I <mark>redesigned the DOORD ecosystem</mark> end to end: the user app, the merchant tools and everything between.',
   steps:[['people','User &amp; merchant research'],['palette','Clean, intuitive UI'],['grid','Merchant dashboard'],['rocket','Booking &amp; payments']],
   note:'A two-sided redesign: one flow for households, one for service providers.',
   asks:['Where does booking get confusing?','What stops merchants from listing?','What makes users trust a provider?'],
@@ -901,7 +901,7 @@ const cases={
   probImg:'assets/frido-bundles.webp',
   goal:'The goal was to make gifting feel <mark>easy, guided and personal</mark>: filter by recipient or purpose, curate bundles and seasonal picks, and offer delightful wrapping.',
   three:[['tangle','“I need help deciding. There are too many choices.”'],['blank','“How do I present it nicely?”'],['scared','“Will it feel special enough?”']],
-  role:'As the UX designer, I <mark>shaped the whole gifting journey</mark>: user research, design goals, the user flow and the final UI.',
+  role:'As the UI/UX designer, I <mark>shaped the whole gifting journey</mark>: user research, design goals, the user flow and the final UI.',
   steps:[['people','Understanding users'],['brief','Design goals'],['grid','User flow'],['palette','Final UI']],
   note:'My design process &amp; thought journey, from insight to interface.',
   board:[['#ffd6ec','User insight: people feel overwhelmed with what to get','7%','10%',-4],['#ffd6ec','“Too many choices. Help me decide.”','23%','6%',3],['#ffd6ec','“I want something meaningful.”','7%','58%',3],['#ffd6ec','“Make the moment memorable.”','24%','64%',-4],['#ffe78a','Goal: filter by recipient or purpose','68%','8%',-2],['#ffe78a','Goal: curate bundles &amp; seasonal picks','84%','22%',5],['#ffe78a','Goal: delightful gift wrapping','68%','60%',4],['#b8f0e0','Why: makes gifting feel personal','84%','66%',-3]],
@@ -958,7 +958,7 @@ const cases={
   probImg:'assets/agy-cover.webp',
   goal:'The goal was to make the site <mark>feel creative and stay clear</mark>: show the work, explain the process and put pricing in the open.',
   three:[['blank','Generic templates with no personality'],['tangle','Services buried in long paragraphs'],['scared','Pricing is a mystery, so clients hesitate']],
-  role:'As the UI designer, I <mark>designed the whole website</mark>: the visual style, the page structure and the cost calculator.',
+  role:'As the UI/UX designer, I <mark>designed the whole website</mark>: the visual style, the page structure and the cost calculator.',
   steps:[['people','Client questions'],['palette','Visual style'],['grid','Page structure'],['rocket','Cost calculator']],
   note:'One page that takes a visitor from “who are you?” to “let’s talk”.',
   asks:['Can this agency do what I need?','How do they actually work?','What will it cost me?'],
@@ -978,6 +978,7 @@ const cases={
   tldr:'CXO Techbot’s Finance Edition 2026, <b>“The Intelligent Finance Era”</b>, brings together leaders from banking and finance on agentic AI. I designed the cover, leader profiles and editorial pages, and shaped them into <mark>posts people stop scrolling for</mark>.',
   made:[['Cover','A skyline at golden hour, three leaders and a glowing ₹ globe, with a gold serif headline that reads at thumbnail size.',1],['Leader profiles','One reusable template: name, role and company on ruled lines, a LinkedIn badge, and a cut-out portrait breaking out of the frame.',5],['Editorial pages','Navy headlines, warm serif subheads, pull quotes and calm architecture photos keep long AI articles easy to read.',3]],
   notes:[['A cover that works as a post','On a feed the cover shows up tiny. The masthead, faces and “Intelligent Finance Era” headline stay readable even at phone size.',1],['One system, many leaders','Every profile uses the same grid, rules and red-outlined card, so new leaders slot in fast and the series feels like one family.',10],['Long reads, made light','Big headline + serif subhead + one image per page. Each page can stand alone as a carousel slide.',4],['Pages built to be shared','Portrait pages slide straight into LinkedIn and Instagram carousels, so one edition becomes weeks of social content.',14]],
+  role:'As the digital designer, I <mark>designed the cover, the leader profiles and every social post</mark> for the edition.',
   pages:14,
   next:'hs'},
  hs:{kind:'work',title:'Flex banners and a brochure for two EdTech startups',co:'CXO Techbot × Skillzza · Skillzza &amp; TalentTwin',coc:'#e8541e',acc:'#e8541e',acc2:'#ffb37f',thumb:'img|assets/hs-thumb.webp|center',
@@ -989,6 +990,7 @@ const cases={
   notesT:'Designed to be read <mark>from across the hall</mark>.',
   notes:[['One big idea per banner','“The AI Playground”, “Know your potential”, “Smart hiring”: huge headlines that land from metres away, with details only for people who walk closer.',3],['A real person in every story','Students and young professionals break out of the frame, so an AI product feels human and the viewer can see themselves in it.',1],['Steps and numbers you can scan','Numbered stages, icon rows and stat strips turn a complex platform into a path anyone can follow in seconds.',6],['Every piece ends with an action','Enroll now, a QR code and the website sit at the bottom of every design, so a passer-by can sign up on the spot.',4]],
   fullT:'All the designs.',
+  role:'As the digital designer, I <mark>designed the flex banners and the brochure</mark> for both brands.',
   pages:6,
   next:'train'},
  train:{kind:'teach',title:'How I teach as an AI Creative Trainer',co:'Creative training · Schools, colleges &amp; teachers',coc:'#b4421c',acc:'#b4421c',acc2:'#86d93a',thumb:'img|assets/train-thumb.webp|center',
@@ -1001,7 +1003,7 @@ function workHTML(k){const c=cases[k];const pg=n=>`assets/${k}-${String(n).padSt
  const all=Array.from({length:c.pages},(_,i)=>i+1);
  let h=`<div class="cs wk" style="--acc:${c.acc};--acc2:${c.acc2}">
  <h1 data-r>${c.title}</h1><div class="co" data-r="2"><i style="background:${c.coc}">${c.co[0]}</i>${c.co}</div>
- <div class="blk tight" id="tldr"><span class="sm" data-r>TL;DR</span><p class="big w" data-r="2">${c.tldr}</p></div>
+ <div class="blk tight" id="tldr"><span class="sm" data-r>TL;DR</span><p class="big w" data-r="2">${c.tldr}</p>${c.role?`<span class="sm" style="margin-top:6vh" data-r>My role</span><p class="t lg" data-r="2">${c.role}</p>`:''}</div>
  ${c.hero==='stand'?`<div class="stage" data-r>${[2,4,1,3].map((n,i)=>`<button class="sd s${i}" data-lb="${n}" data-label="Open ${nm}" aria-label="Open ${lab(n)}"><img src="${pg(n)}" alt="${lab(n)}" loading="lazy"></button>`).join('')}<div class="bro">${[5,6].map(n=>`<button data-lb="${n}" data-label="Open ${nm}" aria-label="Open ${lab(n)}"><img src="${pg(n)}" alt="${lab(n)}" loading="lazy"></button>`).join('')}</div><span class="fnote hand">↑ the brochure &nbsp;·&nbsp; flex banners on stands ↗</span></div>`:`<div class="fan" data-r>${[5,3,1,10,4].map((n,i)=>`<button class="fp f${i}" data-lb="${n}" data-label="Open page" aria-label="Open page ${n}"><img src="${pg(n)}" alt="Magazine page ${n}" loading="lazy"></button>`).join('')}<span class="fnote hand">the Finance Edition, fanned out ↓</span></div>`}
  <div class="blk" id="impact"><span class="sm" data-r>What I designed</span><p class="big w" data-r="2">${c.madeT||'Three kinds of pages, <mark>one visual system</mark>.'}</p>
   <div class="made">${c.made.map(([t,d,n],i)=>`<div class="md" data-r="${i+2}"><button class="th" data-lb="${n}" data-label="Open ${nm}"><img src="${pg(n)}" alt="${t}" loading="lazy"></button><span class="mn">${i+1}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div></div>
