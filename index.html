@@ -1207,7 +1207,7 @@ function route(){const m=location.hash.match(/^#case\/(\w+)/);if(typeof LB!=='un
  else if(location.hash==='#hello'){document.body.classList.add('oncase');$('#case').innerHTML=helloHTML();bindHello();homeST.forEach(s=>s.disable());lenis.scrollTo(0,{immediate:true});observe($('#case'));ScrollTrigger.refresh()}
  else if(m&&cases[m[1]]){document.body.classList.add('oncase');$('#case').innerHTML=caseHTML(m[1]);syncReel();homeST.forEach(s=>s.disable());lenis.scrollTo(0,{immediate:true});observe($('#case'));ScrollTrigger.refresh()}
  else{const was=document.body.classList.contains('oncase');document.body.classList.remove('oncase');$('#case').innerHTML='';homeST.forEach(s=>s.enable());ScrollTrigger.refresh();
-  const id=location.hash.slice(1);if(id&&$('#'+id))setTimeout(()=>lenis.scrollTo('#'+id,{offset:-40}),50);else if(was){const y=homeY;lenis.scrollTo(y,{immediate:true,force:true});requestAnimationFrame(()=>{ScrollTrigger.refresh();lenis.scrollTo(y,{immediate:true,force:true})})}}
+  const id=location.hash.slice(1);if(id&&$('#'+id))setTimeout(()=>lenis.scrollTo('#'+id,{offset:-40}),50);else if(was){const y=homeY,go=()=>{lenis.resize&&lenis.resize();window.scrollTo(0,y);lenis.scrollTo(y,{immediate:true,force:true})};go();requestAnimationFrame(()=>{ScrollTrigger.refresh();go();setTimeout(go,120)})}}
  setTimeout(ovals,60)}
 addEventListener('hashchange',route);
 /* ---------- resume page (#resume) ---------- */
