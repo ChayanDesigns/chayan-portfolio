@@ -274,7 +274,14 @@ button.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .contact .avbig .say{top:-78px}
 .cblob{position:absolute;left:-12%;right:-12%;top:12%;aspect-ratio:1;border-radius:50%;background:#fde3cf;border:2px solid #17171c;transform:scale(.6);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
 .contact .avbig.in .cblob{transform:none;opacity:1}
-.contact .bike.cat{position:relative;z-index:1;max-width:320px;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.contact .bike.cat{position:relative;z-index:1;max-width:380px;-webkit-mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+.contact .avbig .catwrap{max-width:380px}
+.contact .avbig.in .mefloat{animation:mefloat 6s 1.2s ease-in-out infinite}
+@keyframes mefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mespark{position:absolute;z-index:2;width:46px;right:14%;top:2%;stroke:var(--or);stroke-width:2.8;stroke-linecap:round;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .7s 1s ease}
+.contact .avbig.in .mespark{stroke-dashoffset:0;animation:spin 14s 2s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.mefloat,.mespark{animation:none!important;transition:none;stroke-dashoffset:0}}
 .cheart{position:absolute;z-index:2;width:24px;right:4%;top:44%;fill:#ff6b8a;stroke:#17171c;stroke-width:2.2;opacity:0;transform:scale(.4) rotate(-12deg);transition:opacity .4s .7s,transform .6s .7s cubic-bezier(.3,1.6,.5,1)}
 .cheart.h2{width:16px;right:14%;top:37%;transition-delay:.9s}
 .contact .avbig.in .cheart{opacity:1;transform:rotate(-12deg);animation:hbeat 1.8s 1.4s ease-in-out infinite}
@@ -752,7 +759,7 @@ body.oncase #home{display:none}body.oncase #case{display:block}
    <p>In short, I'm someone who <mark>enjoys turning messy briefs</mark> into visuals that are clear, bold and human.</p>
    <p>I do that by <mark>sketching early, testing ideas, building brand systems</mark> and teaching others to do the same, one workshop at a time.</p>
   </div>
-  <div class="avbig" data-r="2"><div class="catwrap"><img class="bike cat" src="assets/me-suit.webp" alt="Chayan Debnath" width="900" height="1276" loading="lazy"></div><div class="say"><small>Chayan</small><div class="cbub">If this made sense, let's chat!</div></div></div>
+  <div class="avbig" data-r="2"><div class="catwrap"><div class="mefloat"><img class="bike cat" src="assets/me-black.webp" alt="Chayan Debnath" width="900" height="807" loading="lazy"></div><svg class="mespark" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4 L27 20 M25 46 L23 30 M4 25 L20 24 M46 25 L30 26 M10 10 L19 19 M40 40 L31 31 M40 10 L31 19 M10 40 L19 31"/></svg></div><div class="say"><small>Chayan</small><div class="cbub">If this made sense, let's chat!</div></div></div>
   <div class="links" data-r="3">
    <div class="arrows">↓↓↓</div>
    <a class="ob" href="#hello" id="mail"><svg class="o" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M100 4 C160 2 198 14 196 32 C194 52 140 58 96 57 C46 56 4 50 5 30 C6 10 52 4 110 6"/></svg><span>Email me</span><small>write a quick note</small></a>
