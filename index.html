@@ -270,6 +270,17 @@ button.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .contact .avbig .av{width:100%;display:block}
 .contact .bike{width:100%;height:auto!important;max-width:430px;margin:0 auto;display:block;-webkit-mask:linear-gradient(#000 82%,transparent),linear-gradient(90deg,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 82%,transparent),linear-gradient(90deg,#000 86%,transparent);mask-composite:intersect;transform:translateY(40px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
 .contact .avbig.in .bike{transform:none;opacity:1}
+.catwrap{position:relative;max-width:330px;margin:0 auto;padding-top:10px}
+.contact .avbig .say{top:-78px}
+.cblob{position:absolute;left:-12%;right:-12%;top:12%;aspect-ratio:1;border-radius:50%;background:#fde3cf;border:2px solid #17171c;transform:scale(.6);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.contact .avbig.in .cblob{transform:none;opacity:1}
+.contact .bike.cat{position:relative;z-index:1;max-width:330px;-webkit-mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect;filter:drop-shadow(0 10px 18px rgba(0,0,0,.08))}
+.cheart{position:absolute;z-index:2;width:24px;right:4%;top:44%;fill:#ff6b8a;stroke:#17171c;stroke-width:2.2;opacity:0;transform:scale(.4) rotate(-12deg);transition:opacity .4s .7s,transform .6s .7s cubic-bezier(.3,1.6,.5,1)}
+.cheart.h2{width:16px;right:14%;top:37%;transition-delay:.9s}
+.contact .avbig.in .cheart{opacity:1;transform:rotate(-12deg);animation:hbeat 1.8s 1.4s ease-in-out infinite}
+.contact .avbig.in .cheart.h2{transform:rotate(14deg);animation-delay:1.7s}
+@keyframes hbeat{0%,100%{scale:1}15%{scale:1.22}30%{scale:1}45%{scale:1.14}}
+@media (prefers-reduced-motion:reduce){.cblob,.cheart{transition:none;transform:none;opacity:1;animation:none!important}}
 .contact .say{position:absolute;right:57%;top:-46px;text-align:right}
 .contact .say .cbub{transform-origin:100% 100%}
 .contact .say small{display:block;font-size:13px;color:var(--mut2);margin:0 0 6px 16px}
@@ -743,7 +754,7 @@ body.oncase #home{display:none}body.oncase #case{display:block}
    <p>In short, I'm someone who <mark>enjoys turning messy briefs</mark> into visuals that are clear, bold and human.</p>
    <p>I do that by <mark>sketching early, testing ideas, building brand systems</mark> and teaching others to do the same, one workshop at a time.</p>
   </div>
-  <div class="avbig" data-r="2"><img class="bike" src="assets/me-bike.webp" alt="Chayan on a motorbike in the mountains" width="1000" height="955" loading="lazy"><div class="say"><small>Chayan</small><div class="cbub">If this made sense, let's chat!</div></div></div>
+  <div class="avbig" data-r="2"><div class="catwrap"><span class="cblob" aria-hidden="true"></span><img class="bike cat" src="assets/me-cat.webp" alt="Chayan holding his ginger cat" width="900" height="1464" loading="lazy"><svg class="cheart" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C8 24 2 18 3 11 C4 4 13 2 20 10 C27 2 36 4 37 11 C38 18 32 24 20 33Z"/></svg><svg class="cheart h2" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C8 24 2 18 3 11 C4 4 13 2 20 10 C27 2 36 4 37 11 C38 18 32 24 20 33Z"/></svg></div><div class="say"><small>Chayan</small><div class="cbub">If this made sense, let's chat!</div></div></div>
   <div class="links" data-r="3">
    <div class="arrows">↓↓↓</div>
    <a class="ob" href="#hello" id="mail"><svg class="o" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M100 4 C160 2 198 14 196 32 C194 52 140 58 96 57 C46 56 4 50 5 30 C6 10 52 4 110 6"/></svg><span>Email me</span><small>write a quick note</small></a>
