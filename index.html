@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WF2XP5JF"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1YR3X2P03Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-1YR3X2P03Y');
+</script>
+<script>
+  /* report each in-page view (#case/doord, #hello, #resume) as its own page in Analytics */
+  addEventListener('hashchange',function(){var h=location.hash.replace(/^#\/?/,'');
+    gtag('event','page_view',{page_location:location.origin+'/'+h,page_path:'/'+h,page_title:document.title+(h?' | '+h:'')});});
 </script>
 
 <meta charset="utf-8">
