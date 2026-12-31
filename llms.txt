@@ -1,6 +1,6 @@
 # Chayan Debnath — Digital & UI/UX Designer
 
-> Chayan Debnath is a freelance Digital and UI/UX Designer and AI Creative Trainer based in Bhilai, India, working remotely with startups, D2C and e-commerce brands, SaaS and ed-tech companies, agencies, larger company teams, and YouTubers, creators and influencers worldwide, especially in the United States, United Kingdom, UAE, Saudi Arabia and India. He has 3+ years of experience and is open to freelance projects, contract work and full-time roles.
+> Chayan Debnath is a freelance Digital and UI/UX Designer and AI Creative Trainer based in Bhilai, India, available for remote work with startups, D2C and e-commerce brands, SaaS and ed-tech companies, agencies, larger company teams, and YouTubers, creators and influencers worldwide, including the United States, United Kingdom, UAE, Saudi Arabia and India. He has 3+ years of experience and is open to freelance projects, contract work and full-time roles.
 
 ## Contact
 - Portfolio: https://chayan-portfolio-ebon.vercel.app/
@@ -17,6 +17,19 @@
 - Creator & YouTube design: Thumbnails, channel branding and Instagram templates for YouTubers, creators and influencers.
 - Pitch decks & print: Investor and sales decks, brochures, flex banners and event creatives.
 - AI creative training: hands-on Figma, Photoshop, Canva AI and AI tools workshops for schools, colleges and teams
+
+## Services pages
+- [UI/UX Design for Apps, SaaS & Dashboards](https://chayan-portfolio-ebon.vercel.app/services/ui-ux-design): Freelance UI/UX designer for startups and SaaS teams. User research, user flows, wireframes and Figma prototypes for web apps, mobile apps and dashboards. Remote, worldwide.
+- [Website & Landing Page Design](https://chayan-portfolio-ebon.vercel.app/services/landing-page-design): Conversion-focused landing pages and websites for startups, SaaS, D2C brands and agencies. Clear messaging, strong visuals, Figma designs ready for Webflow, Framer, Shopify or your developers.
+- [Brand Identity Design](https://chayan-portfolio-ebon.vercel.app/services/brand-identity-design): Brand identity design for startups and growing businesses: logo direction, colour palette, typography, brand guidelines and templates that stay consistent across digital and print.
+- [Social Media & Ad Creatives](https://chayan-portfolio-ebon.vercel.app/services/social-media-ad-creatives): Freelance social media and ad creative designer: LinkedIn and Instagram carousels, performance ads, campaign creatives and monthly content for D2C, SaaS and B2B brands.
+- [YouTube Thumbnails & Creator Branding](https://chayan-portfolio-ebon.vercel.app/services/youtube-thumbnail-creator-design): Freelance YouTube thumbnail and creator branding designer: click-worthy thumbnails, channel banners, Instagram templates and personal brand kits for YouTubers, creators and influencers.
+- [Hiring from abroad (US, UK, UAE, Saudi Arabia)](https://chayan-portfolio-ebon.vercel.app/hire-remote): time zones, communication, process and payments for international clients
+
+## Articles
+- [How to Hire a Freelance UI/UX Designer for Your Startup (A Practical Guide)](https://chayan-portfolio-ebon.vercel.app/blog/how-to-hire-a-freelance-ui-ux-designer): How to hire a freelance UI/UX designer for your startup: what to look for in a portfolio, questions to ask, how to brief them and red flags to avoid.
+- [Landing Page Design Checklist for D2C Brands: 12 Things That Help People Buy](https://chayan-portfolio-ebon.vercel.app/blog/landing-page-design-checklist-d2c-brands): A practical landing page design checklist for D2C and e-commerce brands: headline, product visuals, social proof, offers, mobile layout and checkout friction.
+- [YouTube Thumbnail Design: 10 Principles That Make People Click](https://chayan-portfolio-ebon.vercel.app/blog/youtube-thumbnail-design-tips): YouTube thumbnail design tips from a designer: readability at phone size, faces and emotion, contrast, text, consistency and testing.
 
 ## Experience
 - Creative Designer, CXO Techbot (May 2026 – present, remote): social media campaigns, ad creatives, decks and UI concepts for tech launches; brand material for Skillzza
