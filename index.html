@@ -753,7 +753,7 @@ body.oncase #home{display:none}body.oncase #case{display:block}
 .cslist{margin-top:46px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut2)}
 .cslist b{width:100%;font-family:var(--hand);font-size:24px;color:var(--or);font-weight:600}
 .cslist a{border-bottom:1.5px solid #d8d6d0;padding-bottom:1px}.cslist a:hover{color:var(--ink);border-color:var(--ink)}
-.faq{margin-top:56px;max-width:900px}
+.faq{margin-top:56px;max-width:none}
 .faq h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;margin-bottom:14px}
 .faq details{border-top:1.5px dashed #d8d6d0;padding:16px 0}
 .faq details:last-child{border-bottom:1.5px dashed #d8d6d0}
@@ -764,6 +764,23 @@ body.oncase #home{display:none}body.oncase #case{display:block}
 .faq details p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--mut2);max-width:70ch}
 @media (max-width:860px),(orientation:portrait) and (max-width:1100px){.svc{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.svc{grid-template-columns:1fr}.hire .lead{font-size:16px}}
+.where .wl{font-style:normal;margin-right:4px}
+.svc article{display:flex;flex-direction:column}
+@media (max-width:1100px){.where .wl{width:100%;margin:0 0 2px}}
+@media (orientation:portrait) and (min-width:700px) and (max-width:1100px){
+ .hire h2{font-size:42px}.hire .lead{font-size:19px;max-width:none}
+ .svc{gap:16px;margin-top:36px}.svc article{padding:22px 22px 24px}.svc h3{font-size:21px}.svc p{font-size:15.5px}
+ .where{font-size:21px}.hcta a{font-size:22px}
+ .faq{max-width:none;margin-top:60px}.faq h3{font-size:34px}.faq summary{font-size:19px;padding-right:4px}.faq details p{font-size:17px}}
+@media (max-width:600px){
+ .hire{padding:calc(8*var(--v)) 0 calc(4*var(--v))}
+ .hire h2{font-size:clamp(28px,8vw,34px)}.hire .lead{font-size:16px;margin-top:14px}
+ .svc{gap:12px;margin-top:28px}.svc article{padding:16px 18px 18px;border-radius:16px;box-shadow:4px 5px 0 #222}
+ .svc article:nth-child(3n+2){box-shadow:4px 5px 0 var(--or)}.svc article:nth-child(3n){box-shadow:4px 5px 0 var(--blue)}
+ .svc h3{font-size:18px}.svc p{font-size:14px;margin-top:6px}
+ .where{font-size:18px;gap:8px;margin-top:26px}.where span{padding:2px 12px 4px}
+ .hcta{gap:12px;margin-top:24px}.hcta a{flex:1 1 100%;text-align:center;font-size:20px}
+ .faq{margin-top:44px}.faq h3{font-size:clamp(24px,7vw,28px)}.faq details{padding:14px 0}.faq summary{font-size:16.5px;line-height:1.35}.faq summary::after{font-size:24px}.faq details p{font-size:15px}}
 /*/HIRE*/
 </style>
 </head>
@@ -868,7 +885,7 @@ body.oncase #home{display:none}body.oncase #case{display:block}
   <h2 id="hire-h" data-r>Need a designer? I work with <span class="chip">founders, brands &amp; creators</span> worldwide</h2>
   <p class="lead" data-r="2">I'm <b>Chayan Debnath</b>, a freelance <b>Digital &amp; UI/UX Designer</b>. I design apps, SaaS dashboards, websites, landing pages, brand identities and social media creatives for <b>startups, D2C brands, companies, YouTubers and influencers</b>: remote, fast and easy to work with.</p>
   <div class="svc"><article data-r="1"><h3><a href="services/ui-ux-design">UI/UX design for apps &amp; SaaS</a></h3><p>Research, user flows, wireframes and Figma prototypes for web apps, mobile apps and dashboards.</p></article><article data-r="2"><h3><a href="services/landing-page-design">Websites &amp; landing pages</a></h3><p>Conversion-focused landing pages and websites for startups, D2C brands and agencies, handed off cleanly to your developers.</p></article><article data-r="3"><h3><a href="services/brand-identity-design">Brand identity</a></h3><p>Logo direction, colours, type and brand kits that stay consistent from a post to a billboard.</p></article><article data-r="1"><h3><a href="services/social-media-ad-creatives">Social media &amp; ad creatives</a></h3><p>Carousels, performance ads and campaign creatives for D2C, SaaS and B2B brands.</p></article><article data-r="2"><h3><a href="services/youtube-thumbnail-creator-design">Creator &amp; YouTube design</a></h3><p>Thumbnails, channel branding and Instagram templates for YouTubers, creators and influencers.</p></article><article data-r="3"><h3>Pitch decks &amp; print</h3><p>Investor and sales decks, brochures, flex banners and event creatives.</p></article></div>
-  <div class="where" data-r>Available for remote projects with clients in <span>United States</span><span>United Kingdom</span><span>UAE</span><span>Saudi Arabia</span><span>India</span></div>
+  <div class="where" data-r><em class="wl">Available for remote projects with clients in</em><span>United States</span><span>United Kingdom</span><span>UAE</span><span>Saudi Arabia</span><span>India</span></div>
   <div class="hcta" data-r><a class="dk" href="#hello">Start a freelance project →</a><a href="#hello">Hire me full-time</a><a href="hire-remote">Hiring from abroad? How it works</a></div>
   <div class="faq"><h3 data-r>Questions clients ask</h3><details><summary>Is Chayan Debnath available for freelance UI/UX and design projects?</summary><p>Yes. Chayan is open to freelance projects, contract work, internships and full-time roles, and is available for remote work with clients worldwide.</p></details><details><summary>Does Chayan work with international clients in the US, UK, UAE and Saudi Arabia?</summary><p>Yes. He is available for remote projects, works async, and can adjust his hours for US, UK and Gulf time zones. Communication is in English, and files are delivered in Figma and standard formats.</p></details><details><summary>What kind of companies and creators does he design for?</summary><p>Startups, D2C and e-commerce brands, SaaS and ed-tech products, agencies, larger company teams, and YouTubers, creators and influencers. Past work includes CXO Techbot, Skillzza, HS Media, DOORD and Vikaasgarh.</p></details><details><summary>What services does Chayan offer?</summary><p>UI/UX design for apps, SaaS and dashboards; websites and landing pages; brand identity; social media and ad creatives; creator and YouTube design; pitch decks and print; and AI creative training.</p></details><details><summary>Which tools does he use?</summary><p>Figma, Adobe Photoshop, Adobe Illustrator, Canva and AI tools like Adobe Firefly, ChatGPT, Gemini and Claude.</p></details><details><summary>How do I hire Chayan?</summary><p>Use the contact form on this site, message him on WhatsApp at +91 87704 60461, or reach him on LinkedIn. Share your brief, timeline and budget, and he will reply with next steps.</p></details></div>
  </div>
@@ -1448,7 +1465,17 @@ setLinks();
 $('#mail').addEventListener('click',e=>{e.preventDefault();history.pushState('','',location.pathname+'#hello');route()});
 
 /* ---------- init ---------- */
-addEventListener('load',()=>{document.fonts.ready.then(()=>{ovals();homeScenes();observe();route();if(!location.hash.startsWith('#case'))typeHero();ScrollTrigger.refresh()})});
+/* ---------- return to the same spot after visiting a sub-page (services, work, blog) ---------- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ if(/^(services|work|blog|hire-remote)(\/|$)/.test(h)&&!document.body.classList.contains('oncase'))try{sessionStorage.setItem('cd_back',JSON.stringify({y:scrollY,t:Date.now()}))}catch(_){}},true);
+function backY(){try{const d=JSON.parse(sessionStorage.getItem('cd_back')||'null');if(!d||Date.now()-d.t>36e5)return null;
+ const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+ const fromSub=/\/(services|work|blog|hire-remote)/.test(document.referrer||'');
+ if(location.hash||!(nav==='back_forward'||fromSub))return null;sessionStorage.removeItem('cd_back');return d.y}catch(_){return null}}
+function goBackY(y){const go=()=>{lenis.resize&&lenis.resize();window.scrollTo(0,y);lenis.scrollTo(y,{immediate:true,force:true})};go();requestAnimationFrame(()=>{ScrollTrigger.refresh();go();setTimeout(go,150);setTimeout(()=>{ScrollTrigger.refresh();go()},600)})}
+addEventListener('pageshow',e=>{if(e.persisted){const y=backY();if(y!=null)goBackY(y)}});
+addEventListener('load',()=>{document.fonts.ready.then(()=>{ovals();homeScenes();observe();route();const by=backY();if(!location.hash.startsWith('#case'))typeHero();ScrollTrigger.refresh();if(by!=null)goBackY(by)})});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ovals();if(buildRoad()){homeScenes();if(document.body.classList.contains('oncase'))homeST.forEach(t=>t.disable())}ScrollTrigger.refresh()},200)});
 </script>
 </body>
